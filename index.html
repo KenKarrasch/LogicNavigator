@@ -120,6 +120,24 @@
 		canvas.width = window.innerWidth-300;
     	canvas.height = window.innerHeight-50;
 		
+		/*
+		function resizeCanvas() {
+			const dpr = window.devicePixelRatio || 1;
+
+			const w = rightColumn.clientWidth;
+			const h = window.innerHeight - 170;
+
+			canvas.style.width = w + "px";
+			canvas.style.height = h + "px";
+
+			canvas.width = Math.round(w * dpr);
+			canvas.height = Math.round(h * dpr);
+
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		}
+		resizeCanvas();
+		*/
+
 		var scale = 1;
     	var panX = 0;
     	var panY = 0;
@@ -142,7 +160,8 @@
 		window.addEventListener("resize", function() {
 				canvas.width = window.innerWidth-300;
 				canvas.height = window.innerHeight-70;
-				document.getElementById('Rungchoose').size = canvas.height/18; 				
+				document.getElementById('Rungchoose').size = canvas.height/18; 	
+				//resizeCanvas();			
 				drawrungs(); // call your draw function to update the canvas				
 				});
 
@@ -285,7 +304,9 @@
 				bccurrent -= 1;			
 				currentrung = rungnames[breadcrumbs[bccurrent]];rungnumber = breadcrumbs[bccurrent];
 				showLinksArray.length = 0;			
-				showLinksArray = linksDictionary[clrung].slice();
+				//showLinksArray = linksDictionary[clrung].slice();
+				if (linksDictionary[currentrung])
+					showLinksArray = linksDictionary[currentrung].slice();
 				drawrungs();
 			}
 		}
@@ -300,7 +321,9 @@
 				rungnumber = breadcrumbs[bccurrent];
 				currentrung = rungnames[breadcrumbs[bccurrent]];
 				showLinksArray.length = 0;
-				showLinksArray = linksDictionary[clrung].slice();
+				//showLinksArray = linksDictionary[clrung].slice();				
+				if (linksDictionary[currentrung])
+					showLinksArray = linksDictionary[currentrung].slice();
 				drawrungs();
 			}
 		}
@@ -1022,11 +1045,18 @@
 			drawrung()
 		}
 
+		function p(v)
+		{
+			return Math.round(v)+0.5;
+		}
 
 		function drawrung()
 		{
 				numberselected = -1;
 				currentlyrendering = true;
+				
+				ctx.lineCap = "butt";
+
 				// Clear canvas
 				ctx.setTransform(1, 0, 0, 1, 0, 0);
 				ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1088,52 +1118,52 @@
 					ctx.fillText(ct.name, 45 + 100*cy - (ctx.measureText(ct.name).width)/2, 70*cx);
 					if(ct.left)	// 
 					{
-						ctx.moveTo(100*cy + 0, 70*cx + 20);
-						ctx.lineTo(100*cy + 10, 70*cx + 20);
+						ctx.moveTo(p(100*cy + 0), p(70*cx + 20));
+						ctx.lineTo(p(100*cy + 10), p(70*cx + 20));
 					}
 					if(ct.bottom)	
 					{
-						ctx.moveTo(100*cy + 10, 70*cx + 20);
-						ctx.lineTo(100*cy + 10, 70*cx + 70);
+						ctx.moveTo(p(100*cy + 10), p(70*cx + 20));
+						ctx.lineTo(p(100*cy + 10), p(70*cx + 70));
 					}
 					if(ct.top)	
 					{
-						ctx.moveTo(100*cy + 10, 70*cx + 0);
-						ctx.lineTo(100*cy + 10, 70*cx + 20);
+						ctx.moveTo(p(100*cy + 10), p(70*cx + 0));
+						ctx.lineTo(p(100*cy + 10), p(70*cx + 20));
 					}
 					if(ct.name != "")
 					{
 						if(ct.ltype != "COIL")	// Draw Contact (not the coil)
 						{
-							ctx.moveTo(100*cy + 10, 70*cx + 20);
-							ctx.lineTo(100*cy + 40, 70*cx + 20);
+							ctx.moveTo(p(100*cy + 10), p(70*cx + 20));
+							ctx.lineTo(p(100*cy + 40), p(70*cx + 20));
 
-							ctx.moveTo(100*cy + 37, 70*cx + 7);
-							ctx.lineTo(100*cy + 40, 70*cx + 7);
-							ctx.lineTo(100*cy + 40, 70*cx + 33);
-							ctx.lineTo(100*cy + 37, 70*cx + 33);
+							ctx.moveTo(p(100*cy + 37), p(70*cx + 7));
+							ctx.lineTo(p(100*cy + 40), p(70*cx + 7));
+							ctx.lineTo(p(100*cy + 40), p(70*cx + 33));
+							ctx.lineTo(p(100*cy + 37), p(70*cx + 33));
 
-							ctx.moveTo(100*cy + 53, 70*cx + 7);									
-							ctx.lineTo(100*cy + 50, 70*cx + 7);
-							ctx.lineTo(100*cy + 50, 70*cx + 33);
-							ctx.lineTo(100*cy + 53, 70*cx + 33);
+							ctx.moveTo(p(100*cy + 53), p(70*cx + 7));									
+							ctx.lineTo(p(100*cy + 50), p(70*cx + 7));
+							ctx.lineTo(p(100*cy + 50), p(70*cx + 33));
+							ctx.lineTo(p(100*cy + 53), p(70*cx + 33));
 							
-							ctx.moveTo(100*cy + 50, 70*cx + 20);
-							ctx.lineTo(100*cy + 100, 70*cx + 20);
+							ctx.moveTo(p(100*cy + 50), p(70*cx + 20));
+							ctx.lineTo(p(100*cy + 100), p(70*cx + 20));
 
 							if(ct.ltype == "NORMALLY_CLOSED") // Draw the Back contact
 							{	
 								ctx.strokeStyle = "red";	
-								ctx.moveTo(100*cy + 43, 70*cx + 7);
-								ctx.lineTo(100*cy + 47, 70*cx + 33);
+								ctx.moveTo(p(100*cy + 48), p(70*cx + 7));
+								ctx.lineTo(p(100*cy + 42), p(70*cx + 33));
 								ctx.stroke();
 								ctx.strokeStyle = "black";																
 							}									
 						}
 						else //Draw the Coil
 						{
-							ctx.moveTo(100*cy + 10, 70*cx + 20);
-							ctx.lineTo(100*cy + 24, 70*cx + 20);	
+							ctx.moveTo(p(100*cy + 10), p(70*cx + 20));
+							ctx.lineTo(p(100*cy + 24), p(70*cx + 20));	
 							ctx.stroke();								
 
 							ctx.beginPath();
@@ -1153,8 +1183,8 @@
 					}
 					if(ct.ltype == "HORIZONTAL_SHUNT")	
 					{
-						ctx.moveTo(100*cy + 10, 70*cx + 20);
-						ctx.lineTo(100*cy + 100, 70*cx + 20);
+						ctx.moveTo(p(100*cy + 10), p(70*cx + 20));
+						ctx.lineTo(p(100*cy + 100), p(70*cx + 20));
 					}
 					ctx.stroke();
 				}		
